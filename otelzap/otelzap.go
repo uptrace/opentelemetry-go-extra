@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"runtime"
 
+	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/log"
-	"go.opentelemetry.io/otel/log/global"
 	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
 	"go.opentelemetry.io/otel/trace"
 	"go.uber.org/zap"
@@ -45,7 +45,7 @@ func New(logger *zap.Logger, opts ...Option) *Logger {
 		Logger:     logger,
 		skipCaller: logger.WithOptions(zap.AddCallerSkip(1)),
 
-		provider: global.GetLoggerProvider(),
+		provider: otel.GetLoggerProvider(),
 
 		minLevel:         zap.WarnLevel,
 		errorStatusLevel: zap.ErrorLevel,
